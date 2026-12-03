@@ -118,8 +118,8 @@ for r in content_pages:
         if v.startswith('/'): err(f'{r} 存在非 HTTPS 绝对路径: {v}')
         else: err(f'{r} 存在相对站内链接: {v}')
 if len(article_pages) != 10: err(f'BlogPosting 页面数应为10，实际{len(article_pages)}')
-if len(service_pages) != 6: err(f'Service 页面数应为6，实际{len(service_pages)}')
-if len(faq_pages) != 6: err(f'FAQPage 页面数应为6，实际{len(faq_pages)}')
+if len(service_pages) != 7: err(f'Service 页面数应为7，实际{len(service_pages)}')
+if len(faq_pages) != 7: err(f'FAQPage 页面数应为7，实际{len(faq_pages)}')
 
 # 5. 404.html
 t404 = (SITE/'404.html').read_text(encoding='utf-8')
