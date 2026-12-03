@@ -383,9 +383,13 @@ h1, h2, h3, h4 { line-height: 1.35; font-weight: 700; color: var(--navy-800); fo
 }
 @media (max-width: 560px) {
   .container { padding: 0 20px; }
+  .header-inner { gap: 10px; }
+  .brand { min-width: 0; flex: 1; gap: 8px; }
   .brand__mark { height: 38px; }
-  .brand__name { font-size: 15px; }
+  .brand__text { min-width: 0; }
+  .brand__name { font-size: 14px; line-height: 1.25; white-space: normal; }
   .brand__sub { display: none; }
+  .nav-toggle { flex: none; width: 40px; height: 40px; }
   .hero { min-height: 86vh; }
   .hero__inner { padding: 126px 20px 64px; }
   .hero h1 { font-size: 30px; }
