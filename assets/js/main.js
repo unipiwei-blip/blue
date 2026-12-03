@@ -60,4 +60,40 @@
       });
     });
   });
+
+  // 微信分享：标题、描述、缩略图均取自页面 OG 标签；未指定分享图时统一使用网站 LOGO
+  var getMeta = function (selector) {
+    var el = document.querySelector(selector);
+    return el ? (el.getAttribute('content') || '') : '';
+  };
+  var shareData = {
+    title: getMeta('meta[property="og:title"]') || document.title,
+    desc: getMeta('meta[property="og:description"]') || getMeta('meta[name="description"]'),
+    imgUrl: getMeta('meta[property="og:image"]') || 'https://blue.baydea.com/assets/img/share-brand.jpg',
+    link: window.location.href.split('#')[0]
+  };
+  var setWechatShare = function () {
+    if (!window.WeixinJSBridge) return;
+    var appMessage = {
+      title: shareData.title,
+      desc: shareData.desc,
+      link: shareData.link,
+      imgUrl: shareData.imgUrl,
+      type: 'link',
+      success: function () {}, cancel: function () {}, fail: function () {}
+    };
+    var timeline = {
+      title: shareData.title,
+      link: shareData.link,
+      imgUrl: shareData.imgUrl,
+      success: function () {}, cancel: function () {}, fail: function () {}
+    };
+    window.WeixinJSBridge.invoke('onMenuShareAppMessage', appMessage);
+    window.WeixinJSBridge.invoke('onMenuShareTimeline', timeline);
+    window.WeixinJSBridge.invoke('onMenuShareQQ', appMessage);
+    window.WeixinJSBridge.invoke('onMenuShareWeibo', appMessage);
+    window.WeixinJSBridge.invoke('onMenuShareQZone', appMessage);
+  };
+  if (window.WeixinJSBridge) setWechatShare();
+  else document.addEventListener('WeixinJSBridgeReady', setWechatShare, false);
 })();
