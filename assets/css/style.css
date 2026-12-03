@@ -370,9 +370,9 @@ h1, h2, h3, h4 { line-height: 1.35; font-weight: 700; color: var(--navy-800); fo
   .main-nav.is-open { transform: translateX(0); visibility: visible; }
   .main-nav ul { flex-direction: column; align-items: stretch; gap: 4px; }
   .main-nav a.nav-link, .main-nav .nav-drop > a { display: block; padding: 12px; }
-  .nav-drop__menu { position: static; transform: none; opacity: 1; visibility: visible; background: transparent; box-shadow: none; padding: 0 0 0 12px; margin-bottom: 6px; text-align: center; }
+  .nav-drop__menu { position: static; transform: none; opacity: 1; visibility: visible; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 8px; background: rgba(255,255,255,.06); box-shadow: none; border-radius: 12px; padding: 8px; margin-bottom: 8px; text-align: center; }
   .nav-drop:hover .nav-drop__menu, .nav-drop:focus-within .nav-drop__menu { transform: none; }
-  .nav-drop__menu a { color: rgba(255,255,255,.8); justify-content: center; }
+  .nav-drop__menu a { color: rgba(255,255,255,.8); justify-content: center; gap: 6px; padding: 9px 4px; font-size: 13px; }
   .nav-toggle { display: block; z-index: 95; }
   .nav-cta { display: none; }
   .hero__stats { grid-template-columns: repeat(2, 1fr); }
