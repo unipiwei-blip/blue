@@ -110,6 +110,7 @@ for r in content_pages:
     for bad in ['localhost','续费','旧域名','元/年','www.baydea.com']:
         if bad in t: err(f'{r} 残留禁用词: {bad}')
     if re.search(r'(?:href|src)https://', t): err(f'{r} 存在格式错误的属性（缺少引号）')
+    if 'qr-official-wechat.jpg' not in t: err(f'{r} 页脚缺少公众号二维码')
     # 站内链接绝对化
     for m in re.finditer(r'(?:src|href)="([^"]+)"', t):
         v = m.group(1)
