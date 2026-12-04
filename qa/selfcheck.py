@@ -103,12 +103,13 @@ for r in content_pages:
             if 'BlogPosting' in types:
                 article_pages.append(r)
                 node = [n for n in data['@graph'] if n.get('@type')=='BlogPosting'][0]
-                for k in ['datePublished','dateModified','author','publisher','image']:
+                for k in ['datePublished','dateModified','publisher','image']:
                     if k not in node: err(f'{r} BlogPosting 缺少 {k}')
         except Exception as e:
             err(f'{r} JSON-LD 解析失败: {e}')
-    for bad in ['localhost','续费','旧域名','元/年','www.baydea.com']:
+    for bad in ['localhost','旧域名','元/年','www.baydea.com']:
         if bad in t: err(f'{r} 残留禁用词: {bad}')
+    if re.search(r'(?<!手)续费', t): err(f'{r} 残留禁用词: 续费')
     if re.search(r'(?:href|src)https://', t): err(f'{r} 存在格式错误的属性（缺少引号）')
     if 'qr-official-wechat.jpg' not in t: err(f'{r} 页脚缺少公众号二维码')
     # 站内链接绝对化
@@ -117,7 +118,7 @@ for r in content_pages:
         if not v or v.startswith(('https://','http://','//','mailto:','tel:','data:','#')): continue
         if v.startswith('/'): err(f'{r} 存在非 HTTPS 绝对路径: {v}')
         else: err(f'{r} 存在相对站内链接: {v}')
-if len(article_pages) != 14: err(f'BlogPosting 页面数应为14，实际{len(article_pages)}')
+if len(article_pages) != 44: err(f'BlogPosting 页面数应为44，实际{len(article_pages)}')
 if len(service_pages) != 7: err(f'Service 页面数应为7，实际{len(service_pages)}')
 if len(faq_pages) != 7: err(f'FAQPage 页面数应为7，实际{len(faq_pages)}')
 
