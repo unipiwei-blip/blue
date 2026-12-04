@@ -57,9 +57,63 @@
         targets.forEach(function (t) {
           t.hidden = key !== 'all' && t.getAttribute('data-cat') !== key;
         });
+        document.dispatchEvent(new CustomEvent('news:filter'));
       });
     });
   });
+
+  // 新闻中心分页：每页固定条数，筛选后自动回到第一页
+  var paginatedList = document.querySelector('[data-paginate]');
+  var pager = document.querySelector('[data-pagination]');
+  if (paginatedList && pager) {
+    var cards = Array.prototype.slice.call(paginatedList.children);
+    var pageSize = parseInt(paginatedList.getAttribute('data-page-size'), 10) || 9;
+    var currentPage = 1;
+    var renderPager = function () {
+      var visible = cards.filter(function (card) { return !card.hidden; });
+      var pageCount = Math.max(1, Math.ceil(visible.length / pageSize));
+      if (currentPage > pageCount) currentPage = pageCount;
+      visible.forEach(function (card, index) {
+        var inPage = index >= (currentPage - 1) * pageSize && index < currentPage * pageSize;
+        card.classList.toggle('page-hidden', !inPage);
+        if (inPage) card.classList.add('in');
+      });
+      cards.forEach(function (card) { if (card.hidden) card.classList.remove('page-hidden'); });
+      pager.innerHTML = '';
+      var addButton = function (label, page, disabled, active) {
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = label;
+        if (disabled) btn.disabled = true;
+        if (active) btn.className = 'is-active';
+        if (!disabled) btn.setAttribute('data-page', page);
+        pager.appendChild(btn);
+      };
+      addButton('上一页', 'prev', currentPage === 1, false);
+      for (var i = 1; i <= pageCount; i++) {
+        addButton(String(i), i, false, i === currentPage);
+      }
+      addButton('下一页', 'next', currentPage === pageCount, false);
+      var info = document.createElement('span');
+      info.className = 'pagination__info';
+      info.textContent = '第 ' + currentPage + ' / ' + pageCount + ' 页';
+      pager.appendChild(info);
+    };
+    document.addEventListener('news:filter', function () { currentPage = 1; renderPager(); });
+    pager.addEventListener('click', function (e) {
+      var btn = e.target.closest('button[data-page]');
+      if (!btn) return;
+      var action = btn.getAttribute('data-page');
+      var visibleCount = cards.filter(function (card) { return !card.hidden; }).length;
+      var pageCount = Math.max(1, Math.ceil(visibleCount / pageSize));
+      if (action === 'prev' && currentPage > 1) currentPage -= 1;
+      else if (action === 'next' && currentPage < pageCount) currentPage += 1;
+      else if (action !== 'prev' && action !== 'next') currentPage = parseInt(action, 10);
+      renderPager();
+      paginatedList.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+    renderPager();
+  }
 
   // 微信分享：标题、描述、缩略图均取自页面 OG 标签；未指定分享图时统一使用网站 LOGO
   var getMeta = function (selector) {
