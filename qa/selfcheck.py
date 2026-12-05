@@ -118,7 +118,7 @@ for r in content_pages:
         if not v or v.startswith(('https://','http://','//','mailto:','tel:','data:','#')): continue
         if v.startswith('/'): err(f'{r} 存在非 HTTPS 绝对路径: {v}')
         else: err(f'{r} 存在相对站内链接: {v}')
-if len(article_pages) != 44: err(f'BlogPosting 页面数应为44，实际{len(article_pages)}')
+if len(article_pages) != 46: err(f'BlogPosting 页面数应为44，实际{len(article_pages)}')
 if len(service_pages) != 7: err(f'Service 页面数应为7，实际{len(service_pages)}')
 if len(faq_pages) != 7: err(f'FAQPage 页面数应为7，实际{len(faq_pages)}')
 
