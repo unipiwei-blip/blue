@@ -341,7 +341,7 @@ h1, h2, h3, h4 { line-height: 1.35; font-weight: 700; color: var(--navy-800); fo
 .article-body p { margin-bottom: 18px; font-size: 16.5px; line-height: 2; color: var(--ink); }
 .article-body h2 { margin: 30px 0 14px; font-size: 21px; }
 .article-body h3 { margin: 24px 0 12px; font-size: 18px; }
-.article-body figure { margin: 24px 0; text-align: center; }
+.article-body figure { margin: 24px 0; text-align: center; text-indent: 0; }
 .article-body figure img { width: 100%; height: auto; object-fit: contain; display: block; border-radius: var(--radius-md); }
 .article-body figcaption { margin-top: 8px; font-size: 12.5px; color: var(--muted); }
 .article-nav { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; border-top: 1px solid var(--line); margin-top: 40px; padding-top: 28px; }
