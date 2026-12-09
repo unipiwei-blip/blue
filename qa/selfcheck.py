@@ -6,7 +6,7 @@ import xml.etree.ElementTree as ET
 
 SITE = Path(__file__).resolve().parent.parent
 DOMAIN = 'https://blue.baydea.com'
-TODAY = '2026-12-09'
+TODAY = '2026-12-10'
 ERRORS = []
 WARNINGS = []
 
