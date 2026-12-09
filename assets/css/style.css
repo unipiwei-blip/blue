@@ -394,6 +394,7 @@ h1, h2, h3, h4 { line-height: 1.35; font-weight: 700; color: var(--navy-800); fo
   .nav-drop__menu a { color: rgba(255,255,255,.8); justify-content: center; gap: 6px; padding: 9px 4px; font-size: 13px; }
   .nav-toggle { display: block; z-index: 95; }
   .nav-cta { display: none; }
+  .brand { justify-content: flex-start; }
   .hero__stats { grid-template-columns: repeat(2, 1fr); }
   .two-col, .info-grid, .advantage-list, .news-grid { grid-template-columns: 1fr; }
   .news-row { grid-template-columns: 1fr; }
@@ -403,11 +404,13 @@ h1, h2, h3, h4 { line-height: 1.35; font-weight: 700; color: var(--navy-800); fo
 }
 @media (max-width: 560px) {
   .container { padding: 0 20px; }
-  .header-inner { gap: 10px; }
-  .brand { min-width: 0; flex: 1; gap: 8px; }
-  .brand__mark { height: 38px; }
+  .site-header { padding: 10px 0; }
+  .site-header.is-solid { padding: 6px 0; }
+  .header-inner { gap: 6px; }
+  .brand { min-width: 0; flex: 1; justify-content: flex-start; gap: 6px; }
+  .brand__mark { height: clamp(40px, 12vw, 52px); }
   .brand__text { min-width: 0; }
-  .brand__name { font-size: 14px; line-height: 1.25; white-space: normal; }
+  .brand__name { font-size: clamp(15.5px, 4.6vw, 18px); line-height: 1.18; letter-spacing: .01em; white-space: normal; }
   .brand__sub { display: none; }
   .nav-toggle { flex: none; width: 40px; height: 40px; }
   .news-list--grid { grid-template-columns: 1fr; }
